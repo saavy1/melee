@@ -33,6 +33,7 @@
 /* 27CC88 */ Item_GObj* it_8027CC88(Item_GObj*);
 /* 27CE18 */ void it_8027CE18(Item_GObj*);
 /* 27CE44 */ void it_8027CE44(Item_GObj*);
-/* 27CE64 */ void it_8027CE64(Item_GObj*, HSD_GObj*, void*);
+/* 27CE64 */ void it_8027CE64(Item_GObj*, HSD_GObj*,
+                              itGamewatchAttributes_x0*);
 
 #endif

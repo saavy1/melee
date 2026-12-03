@@ -23,6 +23,8 @@ typedef struct RandomItemSpawner RandomItemSpawner;
 typedef struct PokemonSelectionState PokemonSelectionState;
 typedef struct HSD_ObjAllocUnk5 HSD_ObjAllocUnk5;
 typedef struct ItemPickTable ItemPickTable;
+typedef struct ItCollDynamicsDesc ItCollDynamicsDesc;
+typedef struct itGamewatchAttributes_x0 itGamewatchAttributes_x0;
 typedef struct itLizardonFlameAttributes itLizardonFlameAttributes;
 typedef struct itUnreadAttributes itUnreadAttributes;
 typedef struct itUnk2_DatAttrs itUnk2_DatAttrs;

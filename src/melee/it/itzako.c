@@ -691,7 +691,7 @@ void it_8027CE44(Item_GObj* item_gobj)
 
 /// Appears to be a function for Game&Watch items
 void it_8027CE64(Item_GObj* item_gobj, HSD_GObj* fighter_gobj,
-                 void* arg_attr_address)
+                 itGamewatchAttributes_x0* arg_attr_address)
 {
     Item* item;
     GXColor sp18;

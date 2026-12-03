@@ -132,12 +132,17 @@ struct ItemAttr {
     s32 x80; // 0x80
 };
 
-struct ItemDynamics {
-    /// @todo Combine with ftDynamics? Can see in it_8027163C that this struct
-    /// does not work perfectly
-    int count;
+struct ItCollDynamicsDesc {
+    /* +00 */ s32 bone_id;
+    /* +04 */ Vec3 offset;
+    /* +10 */ f32 size;
+};
 
-    BoneDynamicsTemplate* dyn_descs DAT_COUNT(count);
+struct ItemDynamics {
+    /* +00 */ int count;
+    /* +04 */ BoneDynamicsTemplate* dyn_descs DAT_COUNT(count);
+    /* +08 */ s32 x8;
+    /* +0C */ ItCollDynamicsDesc* xC DAT_COUNT(x8);
 };
 
 /// @todo In some stage items (e.g. in @c GrCn.dat), #x4_matanim_joint and
@@ -181,7 +186,7 @@ typedef struct {
 
 typedef struct {
     s32 count;
-    ItHurtBoneDesc* descs;
+    ItHurtBoneDesc* descs DAT_COUNT(count);
 } ItHurtBoneList;
 
 struct Article {

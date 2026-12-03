@@ -414,7 +414,6 @@ typedef struct itLinkBombAttributes {
     /* x28 */ f32 x28;
     /* x2C */ f32 x2C;
     /* x30 */ f32 x30;
-    /* x28 */ f32 vel[3];
 } itLinkBombAttributes;
 
 typedef struct {
@@ -624,9 +623,6 @@ typedef struct itSamusBombAttributes {
     /* +4 */ f32 x4;
     /* +8 */ f32 x8;
     /* +C */ f32 xC;
-    /* +10 */ f32 x10;
-    /* +14 */ f32 x14;
-    /* +18 */ f32 x18;
 } itSamusBombAttributes;
 
 typedef struct itSamusBomb_ItemVars {
@@ -739,8 +735,6 @@ typedef struct itSamusMissileAttributes {
     /* +2C */ f32 x2C;
     /* +30 */ f32 x30;
     /* +34 */ f32 x34;
-    /* +38 */ f32 x38;
-    /* +3C */ f32 x3C;
 } itSamusMissileAttributes;
 
 typedef struct itSamusMissile_ItemVars {
@@ -781,7 +775,8 @@ typedef struct itSeakChain_ItemVars {
 typedef struct itSeakChain_Attrs {
     /*  +0 */ s32 x0;
     /*  +4 */ f32 x4;
-    /*  +8 */ u8 pad_8[0x8];
+    /*  +8 */ f32 x8;
+    /*  +C */ f32 xC;
     /* +10 */ f32 x10;
     /* +14 */ f32 x14;
     /* +18 */ f32 x18;
@@ -797,7 +792,8 @@ typedef struct itSeakChain_Attrs {
     /* +40 */ f32 x40;
     /* +44 */ f32 x44;
     /* +48 */ f32 x48;
-    /* +4C */ u8 pad_4C[0x8];
+    /* +4C */ f32 x4C;
+    /* +50 */ f32 x50;
     /* +54 */ f32 x54;
     /* +58 */ f32 x58;
     /* +5C */ f32 x5C;
@@ -851,8 +847,15 @@ typedef struct itGamewatchchefAttrEntry {
     /* +10 */ f32 x10;
 } itGamewatchchefAttrEntry;
 
+struct itGamewatchAttributes_x0 {
+    /* +0 */ u16 x0;
+    /* +4 */ u8* x4 DAT_COUNT(x0);
+    /* +8 */ u16 x8;
+    /* +C */ u8* xC DAT_COUNT(x8);
+};
+
 typedef struct itGamewatchchefAttributes {
-    /* +0 */ void* x0;
+    /* +0 */ itGamewatchAttributes_x0* x0;
     /* +4 */ f32 x4;
     /* +8 */ f32 x8;
     /* +C */ f32 xC;
@@ -860,7 +863,7 @@ typedef struct itGamewatchchefAttributes {
 } itGamewatchchefAttributes;
 
 typedef struct itGamewatchAttributes {
-    /* +0 */ void* x0;
+    /* +0 */ itGamewatchAttributes_x0* x0;
 } itGamewatchAttributes;
 
 typedef struct itHinoarashi_ItemVars {
@@ -877,10 +880,16 @@ typedef struct itHinoarashiAttributes {
     /* +0 */ f32 x0;
     /* +4 */ f32 x4;
     /* +8 */ f32 x8;
-    /* +C */ u8 _pad[0x10 - 0xC];
+} itHinoarashiAttributes;
+
+typedef struct itHinoarashiFlameAttributes {
+    /* +0 */ f32 x0;
+    /* +4 */ f32 x4;
+    /* +8 */ f32 x8;
+    /* +C */ f32 xC;
     /* +10 */ f32 x10;
     /* +14 */ f32 x14;
-} itHinoarashiAttributes;
+} itHinoarashiFlameAttributes;
 
 typedef struct itTools_ItemVars {
     /* +0 ip+DD4 */ s32 x0;

@@ -281,8 +281,9 @@ void it_802D64B8(HSD_GObj* gobj, Vec3* pos, u32 arg2, f32 facing_dir)
         Item_GObj* new_gobj = Item_80268B18(&spawn);
         if (new_gobj != NULL) {
             Item* new_ip = GET_ITEM(new_gobj);
-            itHinoarashiAttributes* attr =
-                &new_ip->xC4_article_data->x4_specialAttributes->hinoarashi;
+            itHinoarashiFlameAttributes* attr =
+                &new_ip->xC4_article_data->x4_specialAttributes
+                     ->hinoarashi_flame;
             f32 speed;
             f32 angle;
 

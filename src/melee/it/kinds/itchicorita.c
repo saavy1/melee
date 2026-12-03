@@ -224,10 +224,10 @@ void it_802C9B20(Item_GObj* chicorita_gobj)
 {
     SpawnItem spawn;
     Item* chicorita;
-    itChicoritaLeafAttr* attr;
+    itChicoritaAttr* attr;
 
     chicorita = GET_ITEM((HSD_GObj*) chicorita_gobj);
-    attr = &chicorita->xC4_article_data->x4_specialAttributes->chicorita_leaf;
+    attr = &chicorita->xC4_article_data->x4_specialAttributes->chicorita;
     spawn.prev_pos = chicorita->pos;
     spawn.prev_pos.x += attr->x8 * chicorita->facing_dir;
     spawn.prev_pos.y += attr->xC;

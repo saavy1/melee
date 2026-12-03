@@ -300,7 +300,8 @@ union ItemSpecialAttributes {
     itWstarAttributes wstar DAT_IF(Article::kind == It_Kind_WStar);
     itRabbitCAttributes rabbit_c DAT_IF(Article::kind == It_Kind_RabbitC);
     itMetalBAttributes metal_b DAT_IF(Article::kind == It_Kind_MetalB);
-    itMBallAttributes m_ball DAT_IF(Article::kind == It_Kind_M_Ball);
+    itPokemonSpawn_DatAttrs pokemon_spawn DAT_IF(Article::kind ==
+                                                 It_Kind_M_Ball);
     ItLGunRayAttr l_gun_ray DAT_IF(Article::kind == It_Kind_L_Gun_Ray);
     StarRodStarAttrs star_rod_star DAT_IF(Article::kind ==
                                           It_Kind_StarRod_Star);
@@ -344,9 +345,10 @@ union ItemSpecialAttributes {
                           Article::kind == It_Kind_CLink_Arrow ||
                           Article::kind == It_Kind_Kirby_LinkArrow ||
                           Article::kind == It_Kind_Kirby_CLinkArrow);
+    itNessPKFireAttributes ness_pk_fire DAT_IF(Article::kind ==
+                                               It_Kind_Ness_PKFire);
     itNessPKFirepillarAttributes
-        ness_pk_firepillar DAT_IF(Article::kind == It_Kind_Ness_PKFire ||
-                                  Article::kind == It_Kind_Ness_PKFire_Flame);
+        ness_pk_firepillar DAT_IF(Article::kind == It_Kind_Ness_PKFire_Flame);
     itFlashAttributes flash DAT_IF(Article::kind == It_Kind_Ness_PKFlush ||
                                    Article::kind == It_Kind_Kirby_NessPKFlush);
     itPKThunderAttributes pk_thunder DAT_IF(Article::kind ==
@@ -469,9 +471,10 @@ union ItemSpecialAttributes {
         hitodeman DAT_IF(Article::kind == It_PKind_Hitodeman ||
                          Article::kind == It_Kind_Hitodeman_Star);
     itLuckyAttributes lucky DAT_IF(Article::kind == It_PKind_Lucky);
-    itHinoarashiAttributes
-        hinoarashi DAT_IF(Article::kind == It_PKind_Hinoarashi ||
-                          Article::kind == It_Kind_Hinoarashi_Flame);
+    itHinoarashiAttributes hinoarashi DAT_IF(Article::kind ==
+                                             It_PKind_Hinoarashi);
+    itHinoarashiFlameAttributes
+        hinoarashi_flame DAT_IF(Article::kind == It_Kind_Hinoarashi_Flame);
     itMarilAttributes maril DAT_IF(Article::kind == It_PKind_Maril);
     itFushigibanaAttributes fushigibana DAT_IF(Article::kind ==
                                                It_PKind_Fushigibana);
@@ -513,6 +516,7 @@ union ItemSpecialAttributes {
                                     Article::kind == It_Kind_Klap ||
                                     Article::kind == It_Kind_ZRShell);
     it_2E5A_Attrs unk_2e5a DAT_IF(Article::kind == It_Kind_Unk4);
+    itUnkAttributes unk1 DAT_IF(Article::kind == It_Kind_Unk1);
     /// Unused item attributes, including fighter item slots registered with
     /// no kind.
     itUnreadAttributes unread DAT_IF(
@@ -522,7 +526,7 @@ union ItemSpecialAttributes {
         Article::kind == It_Kind_Fox_Blaster ||
         Article::kind == It_Kind_Falco_Blaster ||
         Article::kind == It_Kind_Link_Bow ||
-        Article::kind == It_Kind_CLink_Bow || Article::kind == It_Kind_Unk1 ||
+        Article::kind == It_Kind_CLink_Bow ||
         Article::kind == It_Kind_Ness_PKThunder4 ||
         Article::kind == It_Kind_Ness_Bat ||
         Article::kind == It_Kind_Pikachu_TJolt_Air ||
@@ -541,9 +545,8 @@ union ItemSpecialAttributes {
         Article::kind == It_Kind_Pokemon_Unk || Article::kind == It_Kind_None);
     // Other layouts and shared views used by item callers.
     struct itChainSegment chain_segment;
-    itPokemonSpawn_DatAttrs pokemon_spawn;
+    itMBallAttributes m_ball;
     struct TetherAttributes tether;
-    itUnkAttributes unk1;
     it_2728_DatAttrs unk_2728;
 };
 

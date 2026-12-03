@@ -1218,6 +1218,9 @@ typedef struct itHouou_ItemVars {
 typedef struct itChicoritaAttr {
     f32 scale;
     s32 x4; // x60 in item vars gets set to this if -1; max timer/lifetime?
+    f32 x8;
+    f32 xC;
+    f32 x10;
 } itChicoritaAttr;
 
 typedef struct itMarilAttributes {
@@ -1364,10 +1367,6 @@ typedef struct itMewtwoShadowball_DatAttrs {
     f32 x24;
     f32 x28;
     f32 x2C;
-    f32 x30;
-    f32 x34;
-    f32 x38;
-    f32 x3C;
 } itMewtwoShadowball_DatAttrs;
 
 typedef struct itPokemonSpawn_DatAttrs {
@@ -1382,9 +1381,8 @@ typedef struct itPokemonSpawn_DatAttrs {
     f32 x34;
     s32 x38;
     s32 pokemon_spawn_weights[It_PKind_Items_Size];
-    u8 _pad[520];
 } itPokemonSpawn_DatAttrs;
-ASSERT_SIZE(itPokemonSpawn_DatAttrs, 0x2BC);
+ASSERT_SIZE(itPokemonSpawn_DatAttrs, 0xB4);
 
 typedef struct itZako_ItemVars {
     /* ip+DD4 */ HSD_JObj* jobj;
@@ -1414,7 +1412,7 @@ typedef struct itZako_DatAttrs {
 } itZako_DatAttrs;
 
 typedef struct itGamewatch_ItemVars {
-    /* ip+DD4 */ void* attr;
+    /* ip+DD4 */ itGamewatchAttributes_x0* attr;
 } itGamewatch_ItemVars;
 
 typedef struct itYoshiEggLay_ItemVars {
@@ -1616,6 +1614,11 @@ typedef struct itMDisableAttributes {
 typedef struct itMDisable_ItemVars {
     Fighter_GObj* owner;
 } itMDisable_ItemVars;
+
+typedef struct itNessPKFireAttributes {
+    /*  +0  */ float x0;
+    /*  +4  */ float x4;
+} itNessPKFireAttributes;
 
 typedef struct itNessPKFirepillarAttributes {
     /*  +0  */ float x0;
@@ -1907,8 +1910,7 @@ typedef struct ScopeBeamFloats {
 } ScopeBeamFloats;
 
 typedef struct ScopeBeamAttrs {
-    ScopeBeamFloats floats[9];
-    /* +6C */ u8 _pad[0x78 - 0x6C];
+    ScopeBeamFloats floats[10];
     /* +78 */ f32 x78;
     /* +7C */ f32 x7C;
 } ScopeBeamAttrs;
