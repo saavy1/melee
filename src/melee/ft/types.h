@@ -692,9 +692,12 @@ typedef struct ftData_x44_t {
     float ledge_snap_height;
 } ftData_x44_t;
 
+/// A costume's TObj indices (#ftAnim_80070200).
+typedef u16* ftData_x8_xC DAT_COUNT(ftData_x8_x8::x8);
+
 struct ftData_x8_x8 {
     /*  +8 */ u32 x8;
-    /*  +C */ u16** xC;
+    /*  +C */ ftData_x8_xC* xC DAT_EXTENT DAT_BIND(ftData_x8_x8::x8, x8);
 };
 
 /// A visibility lookup for each model of #FtPartsDesc.
@@ -1070,7 +1073,8 @@ struct ftData {
     /* +20 */ ftData_x20* x20;
     /* +24 */ WaitStruct* x24 DAT_TERMINATED(-1);
     /* +28 */ WaitStruct* x28 DAT_TERMINATED(-1);
-    /* +2C */ struct ftDynamics* x2C;
+    /* +2C */ struct ftDynamics* x2C
+        DAT_BIND(ftDynamics::x0_extra, fighter_kind == Ft_Kind_Purin ? 4 : 0);
     /* +30 */ ftData_x30* x30;
     /* +34 */ ftData_x34* x34;
     /// One per #Fighter::x1614 (#ft_8007C630)
@@ -2140,13 +2144,13 @@ typedef struct ftData_UnkModelStruct {
 } ftData_UnkModelStruct;
 
 struct ftData_80085FD4_ret {
-    /* +0 */ const char* x0;
-    /* +4 */ UNK_T x4;
-    /* +8 */ size_t x8;
-    /* +C */ UNK_T xC;
+    /*  +0   */ const char* x0;
+    /*  +4   */ s32 x4;
+    /*  +8   */ u32 x8;
+    /*  +C   */ UNK_T xC;
     /* +10:0 */ u8 x10_b0 : 1;
     /* +10:1 */ u8 x10_b1 : 1;
-    /* +14 */ uintptr_t x14;
+    /* +14   */ uintptr_t x14;
 };
 
 /// A dynamic bone set: one per dynamic bone (0x100 for none).
@@ -2156,10 +2160,13 @@ struct ftDynamics {
     /// @todo Very similar to #ItemDynamics.
     struct ftDynamics_x0 {
         /*  +0 */ int dynamicsNum;
-        /*  +4 */ BoneDynamicsTemplate* ftDynamicBones DAT_COUNT(dynamicsNum);
+        /// Jigglypuff's #ftData::x2C appends 4 costume templates
+        /// (#ftCo_8009DC54).
+        /*  +4 */ BoneDynamicsTemplate*
+            ftDynamicBones DAT_COUNT(dynamicsNum + ftDynamics::x0_extra);
     } x0;
     /*  +8 */ int x4;
-    /*  +C */ AbsorbDesc* x8;
+    /*  +C */ AbsorbDesc* x8 DAT_COUNT(x4);
     /// Per animation, the set of each dynamic bone.
     /// @todo Count: the fighter's animations.
     /* +10 */ ftDynamicsBoneSet* x10 DAT_EXTENT DAT_BIND(ftDynamics::bones,
@@ -2169,7 +2176,7 @@ struct ftDynamics {
 struct KirbyHatStruct {
     /*  +0 */ HSD_Joint* hat_joint;
     /*  +4 */ FtPartsDesc desc;
-    /*  +C */ ftDynamics* hat_dynamics[5];
+    /*  +C */ ftDynamics* hat_dynamics[7];
 };
 
 /// The item kind of each article of Kirby's copy abilities (by
@@ -2237,14 +2244,14 @@ typedef struct ftKbCopyHat_Items {
 typedef struct ftKbCopyHat_ItemsDynamics {
     /*  +0 */ ftKbCopyHat hat;
     /*  +C */ Article* items[2] DAT_MATCH_KBCOPY;
-    /* +14 */ ftDynamics* dynamics;
+    /* +14 */ ftDynamics* dynamics DAT_BIND(ftDynamics::x0_extra, 0);
 } ftKbCopyHat_ItemsDynamics;
 
 /// Bowser.
 typedef struct ftKbCopyHat_ItemDynamics {
     /*  +0 */ ftKbCopyHat hat;
     /*  +C */ Article* item DAT_MATCH_KBCOPY;
-    /* +10 */ ftDynamics* dynamics;
+    /* +10 */ ftDynamics* dynamics DAT_BIND(ftDynamics::x0_extra, 0);
 } ftKbCopyHat_ItemDynamics;
 
 /// Ice Climbers.
@@ -2257,20 +2264,20 @@ typedef struct ftKbCopyHat_Popo {
 /// Zelda.
 typedef struct ftKbCopyHat_Dynamics {
     /* +0 */ ftKbCopyHat hat;
-    /* +C */ ftDynamics* dynamics;
+    /* +C */ ftDynamics* dynamics DAT_BIND(ftDynamics::x0_extra, 0);
 } ftKbCopyHat_Dynamics;
 
 /// Marth, Roy.
 typedef struct ftKbCopyHat_Sword {
     /*  +0 */ ftKbCopyHat hat;
     /*  +C */ HSD_Joint* sword;
-    /* +10 */ ftDynamics* dynamics;
+    /* +10 */ ftDynamics* dynamics DAT_BIND(ftDynamics::x0_extra, 0);
 } ftKbCopyHat_Sword;
 
 /// Yoshi.
 typedef struct ftKbCopyHat_Yoshi {
     /*  +0 */ ftKbCopyHat hat;
-    /*  +C */ ftDynamics* dynamics;
+    /*  +C */ HSD_Joint* xC;
     /* +10 */ HSD_AnimJoint* anims[4];
     /* +20 */ Article* egg DAT_MATCH_KBCOPY;
 } ftKbCopyHat_Yoshi;
@@ -2286,14 +2293,14 @@ typedef struct ftKbCopyParts {
 /// Jigglypuff.
 typedef struct ftKbCopyParts_Dynamics {
     /*  +0 */ ftKbCopyParts parts;
-    /* +18 */ ftDynamics* dynamics;
+    /* +18 */ ftDynamics* dynamics DAT_BIND(ftDynamics::x0_extra, 0);
 } ftKbCopyParts_Dynamics;
 
 /// Mewtwo.
 typedef struct ftKbCopyParts_ItemDynamics {
     /*  +0 */ ftKbCopyParts parts;
     /* +18 */ Article* item DAT_MATCH_KBCOPY;
-    /* +1C */ ftDynamics* dynamics;
+    /* +1C */ ftDynamics* dynamics DAT_BIND(ftDynamics::x0_extra, 0);
 } ftKbCopyParts_ItemDynamics;
 
 /// Falco.
@@ -2302,11 +2309,18 @@ typedef struct ftKbCopyParts_Items {
     /* +18 */ Article* items[2] DAT_MATCH_KBCOPY;
 } ftKbCopyParts_Items;
 
+/// Mr. Game & Watch copy model width and colors (#ftKb_SpecialN_800F14B4).
+struct ftKbCopyParts_GameWatch_x1C {
+    /* +0 */ float x0;
+    /* +4 */ GXColor x4;
+    /* +8 */ GXColor x8;
+};
+
 /// Mr. Game & Watch.
 typedef struct ftKbCopyParts_GameWatch {
     /*  +0 */ ftKbCopyParts parts;
     /* +18 */ FtPartsVisLookup* vis;
-    /* +1C */ ftDynamics* dynamics;
+    /* +1C */ struct ftKbCopyParts_GameWatch_x1C* x1C;
     /* +20 */ Article* items[2] DAT_MATCH_KBCOPY;
 } ftKbCopyParts_GameWatch;
 
