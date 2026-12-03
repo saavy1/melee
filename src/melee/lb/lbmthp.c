@@ -242,7 +242,7 @@ size_t fn_8001EBF0(THPDecComp* data)
     data->unk_AA = data->height;
     data->unk_AC = 0;
 
-    size += ALIGN_32(data->unk_104 * 4);
+    size += ALIGN_32(data->unk_104 * sizeof(*data->frame_buffers));
     size += ALIGN_32(data->unk_40 * 4);
 
     return size;
@@ -266,7 +266,8 @@ static void fn_8001ECF4(THPDecComp* data, void* buf)
     count = data->unk_104;
     data->unk_64 = 0;
     uv_size = (width * height) >> 2U;
-    var_r29 = (u8*) buf + (((count * 4) + 0x1F) & 0xFFFFFFE0);
+    var_r29 = (u8*) buf +
+              (((count * sizeof(*data->frame_buffers)) + 0x1F) & 0xFFFFFFE0);
     if ((data->unk_6C != 0) && (data->unk_11C != 0)) {
         var_r24 = data->first_frame_size;
         csizep = (u8*) &data->first_frame_size;

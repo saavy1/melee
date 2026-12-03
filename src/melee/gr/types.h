@@ -1745,7 +1745,7 @@ struct grHomeRun_GroundVars2 {
 };
 
 struct Map_Chikuwa {
-    char pad_0[0x198];
+    struct grRCruise_Entry x0[17];
 };
 
 struct Map_GroundVars {

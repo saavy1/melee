@@ -6120,7 +6120,7 @@ void Toy_Scene_OnEnter(void* arg0)
     memzero(Toy_sbss_804D6EDC, sizeof(*Toy_sbss_804D6EDC) * TY_TROPHY_COUNT);
     memzero(_Toy_sbss_804D6E64, sizeof(*_Toy_sbss_804D6E64) * TY_TROPHY_COUNT);
     memzero(Toy_sbss_804D6EE0, sizeof(*Toy_sbss_804D6EE0));
-    memzero(_Toy_sbss_804D6E6C, 8);
+    memzero(_Toy_sbss_804D6E6C, sizeof(*_Toy_sbss_804D6E6C));
 
     Toy_8031263C();
 

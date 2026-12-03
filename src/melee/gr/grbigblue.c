@@ -517,7 +517,8 @@ void grBigBlue_801E6364(Ground_GObj* gobj)
     scale.x = scale.y = scale.z = 1.0F;
     HSD_JObjSetScale(jobj, &scale);
 
-    gp->u.bigblue.x0_u.car.collision_jobjs = HSD_MemAlloc(120);
+    gp->u.bigblue.x0_u.car.collision_jobjs =
+        HSD_MemAlloc(30 * sizeof(*gp->u.bigblue.x0_u.car.collision_jobjs));
     HSD_ASSERT(774, gp->u.carnull.coll_jobj);
 
     gp->u.bigblue.x0_u.car.ranks = HSD_MemAlloc(30);

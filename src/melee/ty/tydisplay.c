@@ -65,8 +65,7 @@ static size_t const _tyDisplay_804D6F10_len = 300;
 /* 31C1D0 */ static void _tyDisplay_8031C1D0(void);
 /* 4A2D98 */ static char _tyDisplay_devtext_buf[9 * (3 * 2)];
 /* 4A2DD0 */ static TyDspArchiveHolder _tyDisplay_804A2DD0;
-/* 4A2DE8 */ static HSD_Archive*
-    _tyDisplay_804A2DE8[0xB0 / sizeof(HSD_Archive*)];
+/* 4A2DE8 */ static HSD_Archive* _tyDisplay_804A2DE8[0xB0 / 4];
 /* 4D6F10 */ static HSD_JObj** _tyDisplay_804D6F10;
 /* 4D6F14 */ static TyDspGrid* _tyDisplay_804D6F14;
 /* 4D6F18 */ static TyDspConfig* _tyDisplay_804D6F18;
@@ -1828,7 +1827,7 @@ void tyDisplay_Scene_OnEnter(void* arg0)
     _tyDisplay_804D6F14 = HSD_MemAlloc(sizeof(*_tyDisplay_804D6F14));
     _tyDisplay_804D6F18 = HSD_MemAlloc(sizeof(*_tyDisplay_804D6F18));
     _tyDisplay_804D6F1C = HSD_MemAlloc(sizeof(*_tyDisplay_804D6F1C));
-    Toy_sbss_804D6ED4 = HSD_MemAlloc(0xE4);
+    Toy_sbss_804D6ED4 = HSD_MemAlloc(sizeof(*Toy_sbss_804D6ED4));
 
     cfg = _tyDisplay_804D6F18;
     data = _tyDisplay_804D6F1C;
@@ -1856,7 +1855,7 @@ void tyDisplay_Scene_OnEnter(void* arg0)
     Toy_8031263C();
     memzero(_tyDisplay_804D6F1C, sizeof(*_tyDisplay_804D6F1C));
     memzero(_tyDisplay_804D6F18, sizeof(*_tyDisplay_804D6F18));
-    memzero(Toy_sbss_804D6ED4, 0xE4);
+    memzero(Toy_sbss_804D6ED4, sizeof(*Toy_sbss_804D6ED4));
 
     cfg->x08 = Toy_GetTrophyTotal();
 
