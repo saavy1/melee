@@ -6799,7 +6799,6 @@ MapCollData mpLib_803BF760 = {
     /* +10 */ { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
     /* +24 */ &mpLib_803BF738,
     /* +28 */ 0x00000001,
-    /* +2C */ 0x00000000,
 };
 
 static const GXColor mpLib_804D8140 = { 0xFF, 0xFF, 0xC0, 0xFF };

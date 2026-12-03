@@ -39,7 +39,7 @@ typedef struct grZe_YakumonoParam {
     /* 0x0C */ f32 x0C;
     /* 0x10 */ s32 x10;
     /* 0x14 */ u8 pad_14[0x2C - 0x14];
-    /* 0x2C */ void* x2C;
+    /* 0x2C */ lbColl_80008D30_arg1* x2C;
     /* 0x30 */ f32 x30;
     /* 0x34 */ f32 x34;
     /* 0x38 */ f32 x38;
